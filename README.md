@@ -85,12 +85,12 @@ graph TB
 
 ```
 ┌─ Ryzen AI 350 ──────────────────────────────┐
-│  CPU: AMD Zen 5 (메인 처리)                   │
+│  CPU: AMD Zen 5 (메인 처리)                  │
 │  NPU: XDNA2 내장 (VLM 추론)                  │
-│                                              │
-│  M.2 슬롯 #2: Hailo-10 (카메라 포즈 분석)      │
-│                                              │
-│  USB3: OAK-D Pro W 카메라                     │
+│                                             │
+│  M.2 슬롯 #2: Hailo-10 (카메라 포즈 분석)     │
+│                                             │
+│  USB3: OAK-D Pro W 카메라                    │
 │  USB:  RPLidar + Dynamixel 서보              │
 └──────────────────────────────────────────────┘
 ```
@@ -659,30 +659,30 @@ cd tts-stt/docker && ./exec.sh
 
 ```
 ┌─ AMD Ryzen AI 350 + Ubuntu 24.04 ──────────────────────────────────────┐
-│                                                                         │
-│  ┌─ OAK-Camera Container ────────┐  ┌─ Hailo Inference Container ───┐ │
-│  │ OAK-D Pro W Camera             │  │ Hailo Inference Server :8003   │ │
-│  └────────────────────────────────┘  │  ├─ yolov8m_pose (포즈)        │ │
-│                                       │  └─ scrfd_10g   (얼굴 검출)    │ │
-│  ┌─ Demo GUI Container ──────────┐  │ Face Recognition       :7999   │ │
-│  │ PyQt5 GUI + Pan-Tilt 서보     │  │  └─ ArcFace 임베딩 (CPU)      │ │
-│  │ 순찰 / 사용자추적              │  └───────────────────────────────┘ │
-│  │ CANINE Middleware (ROS 2)      │                                     │
+│                                                                        │
+│  ┌─ OAK-Camera Container ─────────┐  ┌─ Hailo Inference Container ───┐ │
+│  │ OAK-D Pro W Camera             │  │ Hailo Inference Server :8003  │ │
+│  └────────────────────────────────┘  │  ├─ yolov8m_pose (포즈)       │ │
+│                                      │  └─ scrfd_10g   (얼굴 검출)    │ │
+│  ┌─ Demo GUI Container ───────────┐  │ Face Recognition       :7999  │ │
+│  │ PyQt5 GUI + Pan-Tilt 서보      │  │  └─ ArcFace 임베딩 (CPU)       │ │
+│  │ 순찰 / 사용자추적               │  └───────────────────────────────┘ │
+│  │ CANINE Middleware (ROS 2)      │                                    │
 │  └────────────────────────────────┘  ┌─ TTS-STT Container ───────────┐ │
-│                                       │ TTS (Sherpa-ONNX)    :8002    │ │
-│  ┌─ Nav2 + RPLidar Container ────┐  │ STT (Whisper)        :8001    │ │
-│  │ Nav2 / AMCL (자율 주행)        │  └───────────────────────────────┘ │
-│  │ RPLidar (장애물 감지)          │                                     │
+│                                      │ TTS (Sherpa-ONNX)    :8002    │ │
+│  ┌─ Nav2 + RPLidar Container ─────┐  │ STT (Whisper)        :8001    │ │
+│  │ Nav2 / AMCL (자율 주행)         │  └───────────────────────────────┘ │
+│  │ RPLidar (장애물 감지)           │                                    │
 │  └────────────────────────────────┘  ┌─ VLM Container (비활성) ──────┐ │
-│                                       │ Gemma-3-4b-it-mm       :8000  │ │
-│  ┌─ /dev/shm ────────────────────┐  │ Ryzen AI NPU / CPU fallback   │ │
-│  │ zed_image_shm (BGR 1920×1080) │  └───────────────────────────────┘ │
-│  │ zed_body_shm  (포즈 트래킹)    │                                     │
-│  └────────────────────────────────┘                                     │
-│                                                                         │
-│  CANINE Middleware (Demo GUI Container)                                  │
-│          ▲ ROS 2 Topics: canine_states / canine_command                 │
-└──────────┼──────────────────────────────────────────────────────────────┘
+│                                      │ Gemma-3-4b-it-mm       :8000  │ │
+│  ┌─ /dev/shm ─────────────────────┐  │ Ryzen AI NPU / CPU fallback   │ │
+│  │ zed_image_shm (BGR 1920×1080)  │  └───────────────────────────────┘ │
+│  │ zed_body_shm  (포즈 트래킹)     │                                    │
+│  └────────────────────────────────┘                                    │
+│                                                                        │
+│  CANINE Middleware (Demo GUI Container)                                │
+│          ▲ ROS 2 Topics: canine_states / canine_command                │
+└──────────┼─────────────────────────────────────────────────────────────┘
            │
      🦿 CANINE 4족 로봇
 ```
@@ -707,8 +707,8 @@ cd tts-stt/docker && ./exec.sh
 ```
 Ryzen AI NPU ─── Gemma-3-4b-it-mm (VLM)
 
-                 ┌─ Hailo Inference Server (TCP :8003) ─┐
-Hailo-10 [0] ───┤  YOLOv8m-pose (매 프레임, 상시)         │
+                 ┌─ Hailo Inference Server (TCP :8003) ────┐
+Hailo-10 [0] ────┤  YOLOv8m-pose (매 프레임, 상시)          │
                  │  SCRFD 10g (얼굴 감지 시, 간헐)          │
                  │  ← oak_server, face_recognition 공유    │
                  └─────────────────────────────────────────┘
